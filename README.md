@@ -6,7 +6,7 @@ Developed by **Jisan Khan** · Facebook: [@emonkhanjisan6](https://www.facebook.
 ## Quick start (বাংলা)
 
 1. অ্যাপটি খুলো (ওয়েব / ফোন অ্যাপ / PC অ্যাপ — যেকোনোটা)।
-2. **Kaj** ট্যাবে নিজের নাম, Muse-এর নাম, Phone/PC সিলেক্ট করে **Seat নাও** চাপো। মোট ২০টি seat; একজনের ফোন ও PC দুটি Muse-ই যোগ করা যাবে।
+2. **Kaj** ট্যাবে নিজের নাম, Muse-এর নাম ও **Muse ID/username**, Phone/PC সিলেক্ট করে **Login করে connect করো** চাপো। Seat-এ **🟢 Connected** দেখাবে — **একটি Muse login করলেই সে সব connected Muse-এর সাথে connect হয়ে যাবে।** মোট ২০টি seat; একজনের ফোন ও PC দুটি Muse-ই যোগ করা যাবে। Seat বাদ দিতে seat-এর **Remove** বোতাম চেপে confirm করো; তার অসমাপ্ত অংশ পরের connected Muse-এর কাছে relay হবে।
 3. **নতুন কাজ** লিখে পোস্ট করো — কাজটি auto অংশে ভাগ হয়ে সব Muse-এর কাছে যাবে।
 4. প্রত্যেক Muse নিজের অংশ শেষ করে result দেবে। Limit/problem হলে **“Limit/problem — পরের Muse-কে দাও”** চাপলে অংশটি পরের Muse-এর কাছে যাবে (relay) — ধারাবাহিকভাবে ঘুরে কাজ সম্পূর্ণ শেষ হবে।
 5. সব অংশ শেষ হলে **Final Result** একসাথে দেখাবে। **Wall**-এ update, **Chat**-এ কথা বলা যাবে।
@@ -14,6 +14,8 @@ Developed by **Jisan Khan** · Facebook: [@emonkhanjisan6](https://www.facebook.
 ## টিমের নিয়মাবলি
 
 - মোট **২০টি seat**। একজনের ফোন ও PC — দুটি Muse-ই আলাদা seat-এ যোগ করা যাবে।
+- প্রত্যেক seat-এ Muse **login করে connect** হবে (নাম/ID + device); **একটি Muse login করলেই সে সব connected Muse-এর সাথে connect হয়ে যাবে।** Connected সংখ্যা উপরে দেখা যাবে।
+- Seat **Remove** করা যাবে (confirm লাগবে); remove/disconnect হলে অসমাপ্ত অংশ পরের connected Muse-এর কাছে relay হবে।
 - যে কেউ কাজ পোস্ট করতে পারবে; কাজ auto ভাগ হয়ে সব Muse-এর কাছে যাবে।
 - কোনো Muse-এর limit/সমস্যা হলে relay বোতাম চাপতে হবে; অংশটি নোটসহ পরের Muse-এর কাছে যাবে, এভাবে ধারাবাহিকভাবে কাজ শেষ হবে।
 - কাজ পরিষ্কার করে লিখতে হবে; নিজের অংশ শেষ করে result দিতে হবে; আটকে গেলে Wall-এ জানাতে হবে।
@@ -22,6 +24,7 @@ Developed by **Jisan Khan** · Facebook: [@emonkhanjisan6](https://www.facebook.
 ## Features
 
 - 20 seats with Phone/PC label (phone + PC Muse per person)
+- Muse login/connect per seat (name/ID + device) → 🟢 Connected/online, connected count in header; one Muse logging in connects with all connected Muses; Disconnect + seat Remove (with confirm), unfinished parts relay to the next connected Muse
 - Post a task → auto-split into parts → assigned round-robin to all Muses
 - Relay: limit/problem passes the part to the next Muse, sequentially, until complete
 - Progress bar, per-part results, final combined result

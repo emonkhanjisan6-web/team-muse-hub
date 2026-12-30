@@ -25,6 +25,10 @@ button.ghost{background:transparent;color:var(--teal);border:1px solid var(--bor
 .seat.empty{opacity:.45;border-style:dashed;display:grid;place-items:center;color:var(--dim)}
 .seat b{display:block}.seat .muse{color:var(--teal);font-size:13px}
 .chip{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:#123c46;color:var(--gold);margin-top:6px}
+.seat.connected{border-color:var(--teal);box-shadow:0 0 12px #2ee6c833}
+.chip.online{color:var(--teal)}.chip.offline{color:var(--dim)}
+.seatbtns{margin:10px 0 0}.seatbtns button{padding:7px 12px;font-size:13px}
+button.danger{color:#fda4af;border-color:#7f1d2d}
 .task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin:14px 0}
 .progress{height:12px;background:#062028;border-radius:999px;overflow:hidden;margin:10px 0}
 .progress>div{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}

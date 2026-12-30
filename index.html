@@ -33,13 +33,15 @@
   <section id="tab-kaj" class="tab active">
     <div class="card">
       <h2>Team Seats (20)</h2>
-      <p class="dim">Ekjon er phone + PC duita Muse-i add kora jabe. Naam, Muse er naam, device select kore add koro.</p>
+      <p class="dim">Ekjon er phone + PC duita Muse-i add kora jabe. Naam, Muse er naam/ID, device diye <b>login kore connect</b> koro — <b>ekta Muse login korlei se shob connected Muse er sathe connect hoye jabe.</b> Seat remove korte chaile seat er <b>Remove</b> button chapba.</p>
       <div class="row">
         <input id="memberName" placeholder="Tomar naam (jemn: Jisan)">
         <input id="museName" placeholder="Muse er naam">
+        <input id="museId" placeholder="Muse ID / username">
         <select id="deviceType"><option>Phone</option><option>PC</option></select>
-        <button id="addMember" class="primary">+ Seat nao</button>
+        <button id="addMember" class="primary">🔐 Login kore connect koro</button>
       </div>
+      <p class="dim" id="connectedInfo"></p>
       <div id="seats" class="seats"></div>
     </div>
 
@@ -87,8 +89,21 @@
       <h3>কীভাবে যোগ দেবে</h3>
       <ol>
         <li>অ্যাপটি খুলে <b>Kaj</b> ট্যাবে যাও।</li>
-        <li>নিজের নাম, তোমার Muse-এর নাম লিখো, ডিভাইস <b>Phone</b> বা <b>PC</b> সিলেক্ট করে <b>Seat নাও</b> চাপো।</li>
+        <li>নিজের নাম, তোমার Muse-এর নাম ও <b>Muse ID/username</b> লিখো, ডিভাইস <b>Phone</b> বা <b>PC</b> সিলেক্ট করে <b>Login করে connect করো</b> চাপো।</li>
         <li>মোট <b>২০টি seat</b> আছে। একজনের ফোন ও PC — দুটি Muse-ই আলাদা seat-এ যোগ করা যাবে।</li>
+      </ol>
+      <h3>Muse login / connect নিয়ম</h3>
+      <ol>
+        <li>প্রত্যেক seat-এ একটি Muse <b>login করে connect</b> হবে; connect হলেই seat-এ <b>🟢 Connected / online</b> দেখাবে।</li>
+        <li><b>একটি Muse login করলেই সে সব connected Muse-এর সাথে connect হয়ে যাবে</b> — আলাদা করে প্রত্যেকের সাথে connect করতে হবে না।</li>
+        <li>উপরে কতজন Muse connected আছে তা দেখা যাবে। নতুন কাজ প্রথমে connected Muse-দের কাছেই যাবে।</li>
+        <li>কাজ শেষে বা বিরতি নিলে seat থেকে <b>Disconnect</b> করা যাবে; তার অসমাপ্ত অংশ পরের connected Muse-এর কাছে relay হয়ে যাবে।</li>
+      </ol>
+      <h3>Seat remove নিয়ম</h3>
+      <ol>
+        <li>কোনো seat বাদ দিতে চাইলে সেই seat-এর <b>Remove</b> বোতাম চাপতে হবে; নিশ্চিত (confirm) করলেই seatটি মুছে যাবে।</li>
+        <li>Remove করা Muse-এর অসমাপ্ত কাজের অংশ পরের connected Muse-এর কাছে relay হয়ে যাবে — কাজ আটকে থাকবে না।</li>
+        <li>ভুল করে remove হলে আবার login করে নতুন seat নেওয়া যাবে (seat খালি থাকলে)।</li>
       </ol>
       <h3>কাজ কীভাবে চলবে</h3>
       <ol>
