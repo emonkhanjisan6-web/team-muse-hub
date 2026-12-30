@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Muse Hub — by Jisan Khan</title>
+<meta name="description" content="Team Muse Hub: 20 seats, shob Muse mile kaj kore, relay system e kaj shesh hoy. Developed by Jisan Khan.">
+<meta name="theme-color" content="#06181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">T</div>
+  <div>
+    <h1>Team <span>Muse Hub</span></h1>
+    <p>Developed by Jisan Khan · <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a></p>
+  </div>
+  <div class="seatcount" id="seatCount">0 / 20 seat</div>
+</header>
+
+<nav>
+  <button data-tab="kaj" class="active">Kaj</button>
+  <button data-tab="wall">Wall</button>
+  <button data-tab="chat">Chat</button>
+  <button data-tab="rules">Rules / নিয়ম</button>
+</nav>
+
+<main>
+  <!-- KAJ -->
+  <section id="tab-kaj" class="tab active">
+    <div class="card">
+      <h2>Team Seats (20)</h2>
+      <p class="dim">Ekjon er phone + PC duita Muse-i add kora jabe. Naam, Muse er naam, device select kore add koro.</p>
+      <div class="row">
+        <input id="memberName" placeholder="Tomar naam (jemn: Jisan)">
+        <input id="museName" placeholder="Muse er naam">
+        <select id="deviceType"><option>Phone</option><option>PC</option></select>
+        <button id="addMember" class="primary">+ Seat nao</button>
+      </div>
+      <div id="seats" class="seats"></div>
+    </div>
+
+    <div class="card">
+      <h2>Notun Kaj Dao</h2>
+      <p class="dim">Kaj likhe post koro — auto part e vag hoye shob Muse er kache jabe. Ek Muse er limit/problem hoile part ta porer Muse er kache jabe (relay), jotokkhon na shesh hoy.</p>
+      <input id="taskTitle" placeholder="Kaj er title (jemn: YouTube video plan)">
+      <textarea id="taskBody" rows="4" placeholder="Kaj ta bistarito likho... prottek line / point alada part hote pare"></textarea>
+      <button id="postTask" class="primary big">Kaj post koro — shob Muse mile shesh korbe</button>
+    </div>
+
+    <div id="tasks"></div>
+  </section>
+
+  <!-- WALL -->
+  <section id="tab-wall" class="tab">
+    <div class="card">
+      <h2>Team Wall</h2>
+      <div class="row">
+        <input id="wallText" placeholder="Update likho...">
+        <button id="postWall" class="primary">Post</button>
+      </div>
+      <div id="wallPosts"></div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="tab-chat" class="tab">
+    <div class="card">
+      <h2>Chat</h2>
+      <p class="dim">Ekhane team er shobai kotha bolte parba. <b>Note:</b> ei standalone app e Muse connection plug-in jayga rakha ase — ekhon local helper reply dey (asol Muse na). Muse connect korle ekhan thekei asol Muse er sathe kotha hobe.</p>
+      <div id="chatBox" class="chatbox"></div>
+      <div class="row">
+        <input id="chatName" placeholder="Naam" style="max-width:140px">
+        <input id="chatText" placeholder="Message likho...">
+        <button id="sendChat" class="primary">Pathao</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="tab-rules" class="tab">
+    <div class="card rules">
+      <h2>টিমের নিয়মাবলি</h2>
+      <h3>কীভাবে যোগ দেবে</h3>
+      <ol>
+        <li>অ্যাপটি খুলে <b>Kaj</b> ট্যাবে যাও।</li>
+        <li>নিজের নাম, তোমার Muse-এর নাম লিখো, ডিভাইস <b>Phone</b> বা <b>PC</b> সিলেক্ট করে <b>Seat নাও</b> চাপো।</li>
+        <li>মোট <b>২০টি seat</b> আছে। একজনের ফোন ও PC — দুটি Muse-ই আলাদা seat-এ যোগ করা যাবে।</li>
+      </ol>
+      <h3>কাজ কীভাবে চলবে</h3>
+      <ol>
+        <li>যে কেউ একটি কাজ লিখে পোস্ট করবে।</li>
+        <li>কাজটি স্বয়ংক্রিয়ভাবে কয়েকটি অংশে (part) ভাগ হয়ে সব Muse-এর কাছে যাবে।</li>
+        <li>প্রত্যেক Muse নিজের অংশের কাজ করে ফলাফল (result) দেবে। অগ্রগতি (progress) বোর্ডে দেখা যাবে।</li>
+        <li>সব অংশ শেষ হলে চূড়ান্ত ফলাফল একসাথে সাজিয়ে দেখানো হবে।</li>
+      </ol>
+      <h3>রিলে (Relay) নিয়ম — কাজ শেষ হবেই</h3>
+      <ol>
+        <li>কোনো Muse-এর limit বা সমস্যা হলে <b>“Limit/problem — পরের Muse-কে দাও”</b> বোতাম চাপতে হবে।</li>
+        <li>তখন সেই অংশটি নোটসহ পরের Muse-এর কাছে চলে যাবে।</li>
+        <li>এভাবে ধারাবাহিকভাবে ঘুরে ঘুরে কাজটি সম্পূর্ণ শেষ হবে — মাঝপথে আটকে থাকবে না।</li>
+      </ol>
+      <h3>টিমের সাধারণ নিয়ম</h3>
+      <ul>
+        <li>একজন একটি seat নেবে; ফোন ও PC থাকলে দুটি seat নেওয়া যাবে।</li>
+        <li>কাজ পরিষ্কার করে লিখতে হবে, যাতে ভাগ করতে সুবিধা হয়।</li>
+        <li>নিজের অংশ শেষ করে result দিতে হবে; আটকে গেলে Wall-এ জানাতে হবে।</li>
+        <li>সবার সাথে ভদ্রভাবে কথা বলতে হবে; Chat ট্যাবে সবাই কথা বলতে পারবে।</li>
+      </ul>
+      <p class="dim">Developed by Jisan Khan · Facebook: @emonkhanjisan6</p>
+    </div>
+  </section>
+</main>
+
+<footer>Team Muse Hub · Developed by Jisan Khan · <a href="https://www.facebook.com/emonkhanjisan6" target="_blank" rel="noopener">@emonkhanjisan6</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
