@@ -33,7 +33,7 @@ $('addMember').onclick = () => {
   const muse = $('museName').value.trim(), museId = $('museId').value.trim();
   const device = $('deviceType').value;
   if (!name) return alert('Naam dao age');
-  if (!muse && !museId) return alert('Muse er naam ba Muse ID dao — login kore connect korte lagbe');
+  if (!muse && !museId) return alert('Muse er naam ba Muse ID dao — login kore connect korte lagbe. Muse ID nije banano unique username (jemn: jisan-phone), official na, password lagbe na.');
   if (state.members.length >= MAX_SEATS) return alert('20 seat full hoye geche');
   if (museId && state.members.some(m => m.museId === museId && m.device === device))
     return alert('Ei Muse ID ei device e already connected ase');
@@ -49,7 +49,7 @@ $('addMember').onclick = () => {
 window.connectSeat = (memberId) => {
   const m = state.members.find(x => x.id === memberId); if (!m) return;
   if (!m.museId) {
-    const id = prompt(m.name + ' er Muse ID / username dao (login):', '');
+    const id = prompt(m.name + ' er Muse ID / username dao (login). ID nije banano unique username — jemn: jisan-phone / rahim-pc. Official ID na, password lagbe na. Protteke eki ID use korba; phone hole -phone, PC hole -pc lagaba:', '');
     if (id === null) return;
     m.museId = id.trim();
   }

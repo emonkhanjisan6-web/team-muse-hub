@@ -6,10 +6,18 @@ Developed by **Jisan Khan** · Facebook: [@emonkhanjisan6](https://www.facebook.
 ## Quick start (বাংলা)
 
 1. অ্যাপটি খুলো (ওয়েব / ফোন অ্যাপ / PC অ্যাপ — যেকোনোটা)।
-2. **Kaj** ট্যাবে নিজের নাম, Muse-এর নাম ও **Muse ID/username**, Phone/PC সিলেক্ট করে **Login করে connect করো** চাপো। Seat-এ **🟢 Connected** দেখাবে — **একটি Muse login করলেই সে সব connected Muse-এর সাথে connect হয়ে যাবে।** মোট ২০টি seat; একজনের ফোন ও PC দুটি Muse-ই যোগ করা যাবে। Seat বাদ দিতে seat-এর **Remove** বোতাম চেপে confirm করো; তার অসমাপ্ত অংশ পরের connected Muse-এর কাছে relay হবে।
+2. **Kaj** ট্যাবে নিজের নাম, Muse-এর নাম ও নিজে বানানো **Muse ID/username** (যেমন `jisan-phone` — official ID নয়, password লাগবে না; বিস্তারিত নিচে), Phone/PC সিলেক্ট করে **Login করে connect করো** চাপো। Seat-এ **🟢 Connected** দেখাবে — **একটি Muse login করলেই সে সব connected Muse-এর সাথে connect হয়ে যাবে।** মোট ২০টি seat; একজনের ফোন ও PC দুটি Muse-ই যোগ করা যাবে। Seat বাদ দিতে seat-এর **Remove** বোতাম চেপে confirm করো; তার অসমাপ্ত অংশ পরের connected Muse-এর কাছে relay হবে।
 3. **নতুন কাজ** লিখে পোস্ট করো — কাজটি auto অংশে ভাগ হয়ে সব Muse-এর কাছে যাবে।
 4. প্রত্যেক Muse নিজের অংশ শেষ করে result দেবে। Limit/problem হলে **“Limit/problem — পরের Muse-কে দাও”** চাপলে অংশটি পরের Muse-এর কাছে যাবে (relay) — ধারাবাহিকভাবে ঘুরে কাজ সম্পূর্ণ শেষ হবে।
 5. সব অংশ শেষ হলে **Final Result** একসাথে দেখাবে। **Wall**-এ update, **Chat**-এ কথা বলা যাবে।
+
+## Muse ID / username কী, কোথা থেকে নেবে?
+
+- **Muse ID কোথাও থেকে নিতে হবে না** — এটি **নিজে বানানো একটি unique username**, যাতে টিমে তোমার Muse-কে আলাদা করে চেনা যায়।
+- এটি কোনো **official ID নয়** এবং এর জন্য **password লাগবে না**। কারো কাছে ID চাইতে হবে না, কোথাও registration-ও করতে হবে না।
+- নিজের নাম দিয়ে ID বানাও, যেমন: `jisan-phone`, `rahim-pc`, `karim-phone`। প্রত্যেকে আলাদা (unique) ID ব্যবহার করবে — একই ID দুজনে নেবে না।
+- **প্রত্যেকবার একই ID ব্যবহার করবে**, যাতে সবাই বুঝতে পারে এটি তোমারই Muse।
+- ফোনের Muse-এর জন্য ID-এর শেষে `-phone` আর PC-র Muse-এর জন্য `-pc` লাগাবে। যেমন একজনের দুটি ID: `jisan-phone` ও `jisan-pc`।
 
 ## টিমের নিয়মাবলি
 
