@@ -1,7 +1,8 @@
 /* Team Muse Hub — Developed by Jisan Khan (@emonkhanjisan6), MIT License.
-   Standalone local app: data saved in localStorage.
-   Muse connection plug-in point: replace localHelperReply() with a real
-   Muse connection call when available. */
+   Standalone local team-management app: data saved in localStorage.
+   Seat name/ID is team identification only — NOT Muse login, no password,
+   no fake Muse connection. Real connection: share the hub in the Muse
+   app with Can Use access. Work here: copy-task / paste-response. */
 'use strict';
 const MAX_SEATS = 20;
 const $ = id => document.getElementById(id);
@@ -21,10 +22,10 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + b.dataset.tab));
 });
 
-/* ---------- Seats (20, Phone/PC) + Muse login/connect + remove ---------- */
+/* ---------- Seats (20, Phone/PC) + active/pause + remove ---------- */
 function connectedMembers(){ return state.members.filter(m => m.connected); }
 function activeMembers(){
-  // Kaj prothome connected Muse der kache jabe; keu connected na thakle shob seat.
+  // Kaj prothome active seat der kache jabe; keu active na thakle shob seat.
   const c = connectedMembers();
   return c.length ? c : state.members;
 }
@@ -33,49 +34,48 @@ $('addMember').onclick = () => {
   const muse = $('museName').value.trim(), museId = $('museId').value.trim();
   const device = $('deviceType').value;
   if (!name) return alert('Naam dao age');
-  if (!muse && !museId) return alert('Muse er naam ba Muse ID dao — login kore connect korte lagbe. Muse ID nije banano unique username (jemn: jisan-phone), official na, password lagbe na.');
+  if (!muse && !museId) return alert('Muse er naam ba seat ID dao. Seat ID nije banano unique username (jemn: jisan-phone) — eta Muse login na, official ID o na, password lagbe na.');
   if (state.members.length >= MAX_SEATS) return alert('20 seat full hoye geche');
   if (museId && state.members.some(m => m.museId === museId && m.device === device))
-    return alert('Ei Muse ID ei device e already connected ase');
+    return alert('Ei seat ID ei device e already neya ase');
   const member = { id: Date.now(), name, muse: muse || 'Muse', museId, device,
                    connected: true, connectedAt: new Date().toLocaleString() };
   state.members.push(member);
   $('memberName').value = ''; $('museName').value = ''; $('museId').value = '';
   save(); renderSeats(); renderTasks();
-  postWall('🟢 ' + name + ' er Muse (' + member.muse + (museId ? ' · ' + museId : '') + ', ' + device +
-    ') login kore connect hoise — ekhon se shob connected Muse er sathe connected (' +
-    connectedMembers().length + ' jon connected)');
+  postWall('🟢 ' + name + ' seat niyeche (' + member.muse + (museId ? ' · ' + museId : '') + ', ' + device +
+    ') — ekhon ' + connectedMembers().length + ' ta active seat ase');
 };
 window.connectSeat = (memberId) => {
   const m = state.members.find(x => x.id === memberId); if (!m) return;
   if (!m.museId) {
-    const id = prompt(m.name + ' er Muse ID / username dao (login). ID nije banano unique username — jemn: jisan-phone / rahim-pc. Official ID na, password lagbe na. Protteke eki ID use korba; phone hole -phone, PC hole -pc lagaba:', '');
+    const id = prompt(m.name + ' er seat ID / username dao. ID nije banano unique username — jemn: jisan-phone / rahim-pc. Eta Muse login na, official ID o na, password lagbe na. Protteke eki ID use korba; phone hole -phone, PC hole -pc lagaba:', '');
     if (id === null) return;
     m.museId = id.trim();
   }
   m.connected = true; m.connectedAt = new Date().toLocaleString();
   save(); renderSeats(); renderTasks();
-  postWall('🟢 ' + m.name + ' er Muse (' + m.device + ') login kore connect hoise — ekhon se shob connected Muse er sathe connected (' +
-    connectedMembers().length + ' jon connected)');
+  postWall('🟢 ' + m.name + ' er seat (' + m.device + ') active hoise — ekhon ' +
+    connectedMembers().length + ' ta active seat ase');
 };
 window.disconnectSeat = (memberId) => {
   const m = state.members.find(x => x.id === memberId); if (!m) return;
-  if (!confirm(m.name + ' er Muse (' + m.device + ') disconnect korba? Tar osomapto part porer connected Muse er kache relay hobe.')) return;
+  if (!confirm(m.name + ' er seat (' + m.device + ') pause korba? Tar osomapto part porer active member er kache relay hobe.')) return;
   m.connected = false;
-  reassignPartsFrom(m, 'disconnect hoise');
+  reassignPartsFrom(m, 'seat pause hoise');
   save(); renderSeats(); renderTasks();
-  postWall('⚪ ' + m.name + ' er Muse (' + m.device + ') disconnect hoise');
+  postWall('⚪ ' + m.name + ' er seat (' + m.device + ') pause hoise');
 };
 window.removeSeat = (memberId) => {
   const m = state.members.find(x => x.id === memberId); if (!m) return;
-  if (!confirm('Seat remove korba? ' + m.name + ' — ' + m.muse + ' (' + m.device + ') seat theke muche jabe. Tar osomapto part porer connected Muse er kache relay hobe.')) return;
+  if (!confirm('Seat remove korba? ' + m.name + ' — ' + m.muse + ' (' + m.device + ') seat theke muche jabe. Tar osomapto part porer active member er kache relay hobe.')) return;
   state.members = state.members.filter(x => x.id !== memberId);
   reassignPartsFrom(m, 'seat remove hoise');
   save(); renderSeats(); renderTasks();
   postWall('🗑️ Seat remove: ' + m.name + ' er Muse (' + m.device + ') bad deya hoise');
 };
 function reassignPartsFrom(gone, reason){
-  // Removed/disconnected Muse er osomapto part porer active Muse ke dao (relay).
+  // Removed/paused member er osomapto part porer active member ke dao (relay).
   state.tasks.forEach(task => task.parts.forEach(part => {
     if (part.status === 'done' || part.memberId !== gone.id) return;
     const next = nextActiveAfter(gone.id);
@@ -95,19 +95,19 @@ function nextActiveAfter(memberId){
 }
 function renderSeats(){
   const connected = connectedMembers().length;
-  $('seatCount').textContent = state.members.length + ' / ' + MAX_SEATS + ' seat · 🟢 ' + connected + ' connected';
+  $('seatCount').textContent = state.members.length + ' / ' + MAX_SEATS + ' seat · 🟢 ' + connected + ' active';
   $('connectedInfo').textContent = connected
-    ? '🟢 ' + connected + ' ta Muse connected ase — ekta Muse login korlei se shob connected Muse er sathe connect hoye jabe.'
-    : 'Ekhono keu connected nai — Muse naam/ID diye login kore connect koro.';
+    ? '🟢 ' + connected + ' ta active seat ase. Mone rekho: seat naam/ID Muse login na — asol connection Muse app-e hub share kore Can Use access dile hoy.'
+    : 'Ekhono keu seat ney nai — naam/ID diye seat nao (eta Muse login na, password lagbe na).';
   let html = state.members.map((m, i) =>
     `<div class="seat ${m.connected ? 'connected' : ''}"><b>${i + 1}. ${esc(m.name)}</b>` +
     `<span class="muse">🤖 ${esc(m.muse)}${m.museId ? ' · ' + esc(m.museId) : ''}</span><br>` +
     `<span class="chip">${esc(m.device)}</span> ` +
-    `<span class="chip ${m.connected ? 'online' : 'offline'}">${m.connected ? '🟢 Connected' : '⚪ Offline'}</span>` +
+    `<span class="chip ${m.connected ? 'online' : 'offline'}">${m.connected ? '🟢 Active' : '⚪ Paused'}</span>` +
     `<div class="row seatbtns">` +
     (m.connected
-      ? `<button class="ghost" onclick="disconnectSeat(${m.id})">Disconnect</button>`
-      : `<button class="primary" onclick="connectSeat(${m.id})">🔐 Login / Connect</button>`) +
+      ? `<button class="ghost" onclick="disconnectSeat(${m.id})">Pause</button>`
+      : `<button class="primary" onclick="connectSeat(${m.id})">Active koro</button>`) +
     `<button class="ghost danger" onclick="removeSeat(${m.id})">🗑️ Remove</button></div></div>`).join('');
   for (let i = state.members.length; i < MAX_SEATS; i++)
     html += `<div class="seat empty">Seat ${i + 1} khali</div>`;
@@ -148,18 +148,18 @@ function memberAt(task, part){
 window.relayPart = (taskId, partIdx) => {
   const task = state.tasks.find(t => t.id === taskId), part = task.parts[partIdx];
   const from = memberAt(task, part);
-  if (!state.members.length) return alert('Age seat nao / Muse connect koro');
+  if (!state.members.length) return alert('Age seat nao');
   part.history.push((from ? from.name + ' (' + from.device + ')' : 'Keu nai') + ' limit/problem — porer Muse ke dilo');
   part.chainPos = (part.chainPos || 0) + 1;
   const to = from ? nextActiveAfter(from.id) : activeMembers()[0];
   part.memberId = to ? to.id : null;
   save(); renderTasks();
   postWall('🔁 Relay: "' + task.title + '" part ' + (partIdx + 1) + ' ekhon ' +
-    (to ? to.name + ' er Muse (' + to.device + ')' : 'karor kache nai — Muse connect koro') + ' korbe');
+    (to ? to.name + ' (' + to.device + ')' : 'karor kache nai — age seat nao') + ' korbe');
 };
 window.finishPart = (taskId, partIdx) => {
   const task = state.tasks.find(t => t.id === taskId), part = task.parts[partIdx];
-  const result = prompt('Result likho (part ' + (partIdx + 1) + '):');
+  const result = prompt('Muse theke pawa result paste koro (part ' + (partIdx + 1) + '):');
   if (result === null) return;
   part.result = result; part.status = 'done';
   save(); renderTasks();
@@ -174,11 +174,11 @@ function renderTasks(){
       const m = memberAt(task, p);
       return `<div class="part ${p.status === 'done' ? 'done' : ''}">
         <b>Part ${i + 1}:</b> ${esc(p.text)}<br>
-        <span class="who">${p.status === 'done' ? '✅ Done' : m ? '🤖 ' + esc(m.name) + ' er ' + esc(m.muse) + ' (' + esc(m.device) + ')' + (m.connected ? ' 🟢 connected' : ' ⚪ offline') + ' korche' : '⚠️ Keu nai — ekta Muse login kore connect koro, relay chaple part ta tar kache jabe'}</span>
+        <span class="who">${p.status === 'done' ? '✅ Done' : m ? '🤖 ' + esc(m.name) + ' er ' + esc(m.muse) + ' (' + esc(m.device) + ')' + (m.connected ? ' 🟢 active' : ' ⚪ paused') + ' korche (part copy kore nijer Muse-e dao, result paste koro)' : '⚠️ Keu nai — age seat nao, relay chaple part ta tar kache jabe'}</span>
         ${p.history.length ? '<div class="dim">' + p.history.map(esc).join('<br>') + '</div>' : ''}
         ${p.result ? '<div class="result">' + esc(p.result) + '</div>' : ''}
         ${p.status !== 'done' ? `<div class="row">
-          <button class="primary" onclick="finishPart(${task.id},${i})">Result diye done koro</button>
+          <button class="primary" onclick="finishPart(${task.id},${i})">Result paste kore done koro</button>
           <button class="ghost" onclick="relayPart(${task.id},${i})">Limit/problem — porer Muse ke dao</button></div>` : ''}
       </div>`;
     }).join('');
@@ -206,15 +206,15 @@ function renderWall(){
     || '<p class="dim">Wall khali.</p>';
 }
 
-/* ---------- Chat (local helper; Muse plug-in point) ---------- */
+/* ---------- Chat (local helper only; no Muse connection) ---------- */
 function localHelperReply(msg){
-  // PLUG-IN POINT: ekhane asol Muse connection bosbe.
-  // Ekhon eta local helper — asol Muse na, tai label diye deya ase.
+  // Standalone app: ekhane asol Muse connect hoy na.
+  // Eta local helper — asol Muse na, tai label diye deya ase.
   const open = state.tasks.filter(t => t.parts.some(p => p.status !== 'done')).length;
-  return 'Local helper (asol Muse ekhono connect hoy nai): message paisi — "' + msg +
+  return 'Local helper (asol Muse na): message paisi — "' + msg +
     '". Ekhon team e ' + state.members.length + ' seat, 🟢 ' + connectedMembers().length +
-    ' Muse connected, choloman kaj ' + open +
-    ' ta. Muse connect korle ekhan thekei asol Muse reply dibe.';
+    ' active seat, choloman kaj ' + open +
+    ' ta. Kaj korte part copy kore nijer Muse-e dao, result ene paste koro.';
 }
 $('sendChat').onclick = () => {
   const name = $('chatName').value.trim() || 'Guest', text = $('chatText').value.trim();

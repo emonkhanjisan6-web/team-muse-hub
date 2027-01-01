@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team Muse Hub — by Jisan Khan</title>
-<meta name="description" content="Team Muse Hub: 20 seats, shob Muse mile kaj kore, relay system e kaj shesh hoy. Developed by Jisan Khan.">
+<meta name="description" content="Team Muse Hub: standalone team management — 20 seats, task vag, copy-task/paste-response, relay system e kaj shesh hoy. Developed by Jisan Khan.">
 <meta name="theme-color" content="#06181d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -33,25 +33,25 @@
   <section id="tab-kaj" class="tab active">
     <div class="card">
       <h2>Team Seats (20)</h2>
-      <p class="dim">Ekjon er phone + PC duita Muse-i add kora jabe. Naam, Muse er naam/ID, device diye <b>login kore connect</b> koro — <b>ekta Muse login korlei se shob connected Muse er sathe connect hoye jabe.</b> Seat remove korte chaile seat er <b>Remove</b> button chapba.</p>
+      <p class="dim">Ekjon er phone + PC duita seat-i neya jabe. <b>Seat-er naam/ID shudhu team-e chenar jonno — eta Muse login na, password o lagbe na.</b> Asol connection hoy Muse app-e hub share kore <b>Can Use</b> access dile. Ei standalone app-e kaj chole <b>copy-task / paste-response</b> diye. Seat remove korte chaile seat er <b>Remove</b> button chapba.</p>
       <div class="row">
         <input id="memberName" placeholder="Tomar naam (jemn: Jisan)">
         <input id="museName" placeholder="Muse er naam">
-        <input id="museId" placeholder="Muse ID (jemn: jisan-phone)">
+        <input id="museId" placeholder="Seat ID (jemn: jisan-phone)">
         <select id="deviceType"><option>Phone</option><option>PC</option></select>
-        <button id="addMember" class="primary">🔐 Login kore connect koro</button>
+        <button id="addMember" class="primary">Seat nao</button>
       </div>
-      <p class="dim">💡 <b>Muse ID</b> kothao theke nite hobe na — <b>nije banano ekta unique username</b> (jemn: <code>jisan-phone</code>, <code>rahim-pc</code>). Eta official ID na, password o lagbe na. Protteke nijer naam diye alada ID banabe, prottekbar <b>eki ID</b> use korbe; phone er jonno sheshe <code>-phone</code>, PC er jonno <code>-pc</code> lagabe.</p>
+      <p class="dim">💡 <b>Seat ID</b> kothao theke nite hobe na — <b>nije banano ekta unique username</b> (jemn: <code>jisan-phone</code>, <code>rahim-pc</code>). Eta official ID na, password o lagbe na. Protteke nijer naam diye alada ID banabe, prottekbar <b>eki ID</b> use korbe; phone er jonno sheshe <code>-phone</code>, PC er jonno <code>-pc</code> lagabe.</p>
       <p class="dim" id="connectedInfo"></p>
       <div id="seats" class="seats"></div>
     </div>
 
     <div class="card">
       <h2>Notun Kaj Dao</h2>
-      <p class="dim">Kaj likhe post koro — auto part e vag hoye shob Muse er kache jabe. Ek Muse er limit/problem hoile part ta porer Muse er kache jabe (relay), jotokkhon na shesh hoy.</p>
+      <p class="dim">Kaj likhe post koro — auto part e vag hoye seat onujayi assign hobe. Prottek member nijer part copy kore nijer Muse-e dibe, result ene paste kore dibe. Ekjoner limit/problem hoile part ta porer member er kache jabe (relay), jotokkhon na shesh hoy.</p>
       <input id="taskTitle" placeholder="Kaj er title (jemn: YouTube video plan)">
       <textarea id="taskBody" rows="4" placeholder="Kaj ta bistarito likho... prottek line / point alada part hote pare"></textarea>
-      <button id="postTask" class="primary big">Kaj post koro — shob Muse mile shesh korbe</button>
+      <button id="postTask" class="primary big">Kaj post koro — part vag kore dao</button>
     </div>
 
     <div id="tasks"></div>
@@ -73,7 +73,7 @@
   <section id="tab-chat" class="tab">
     <div class="card">
       <h2>Chat</h2>
-      <p class="dim">Ekhane team er shobai kotha bolte parba. <b>Note:</b> ei standalone app e Muse connection plug-in jayga rakha ase — ekhon local helper reply dey (asol Muse na). Muse connect korle ekhan thekei asol Muse er sathe kotha hobe.</p>
+      <p class="dim">Ekhane team er note/update rakha jabe. <b>Note:</b> eta standalone app — ekhane asol Muse connect hoy na, local helper reply dey (asol Muse na). Nijer Muse diye kaj korte part-ta copy kore nijer Muse-e dao, result ene ekhane paste kore dao.</p>
       <div id="chatBox" class="chatbox"></div>
       <div class="row">
         <input id="chatName" placeholder="Naam" style="max-width:140px">
@@ -90,35 +90,36 @@
       <h3>কীভাবে যোগ দেবে</h3>
       <ol>
         <li>অ্যাপটি খুলে <b>Kaj</b> ট্যাবে যাও।</li>
-        <li>নিজের নাম, তোমার Muse-এর নাম ও নিজে বানানো <b>Muse ID/username</b> (যেমন <code>jisan-phone</code>) লিখো, ডিভাইস <b>Phone</b> বা <b>PC</b> সিলেক্ট করে <b>Login করে connect করো</b> চাপো।</li>
+        <li>নিজের নাম, তোমার Muse-এর নাম ও নিজে বানানো <b>seat ID/username</b> (যেমন <code>jisan-phone</code>) লিখো, ডিভাইস <b>Phone</b> বা <b>PC</b> সিলেক্ট করে <b>Seat নাও</b> চাপো। মনে রাখো: <b>এটা Muse login নয়</b> — শুধু টিমে চেনার নাম, password লাগবে না।</li>
         <li>মোট <b>২০টি seat</b> আছে। একজনের ফোন ও PC — দুটি Muse-ই আলাদা seat-এ যোগ করা যাবে।</li>
       </ol>
-      <h3>Muse ID / username কী, কোথা থেকে নেবে?</h3>
+      <h3>Seat ID / username কী, কোথা থেকে নেবে?</h3>
       <ol>
-        <li><b>Muse ID কোথাও থেকে নিতে হবে না</b> — এটি <b>নিজে বানানো একটি unique username</b>, যাতে টিমে তোমার Muse-কে আলাদা করে চেনা যায়।</li>
+        <li><b>Seat ID কোথাও থেকে নিতে হবে না</b> — এটি <b>নিজে বানানো একটি unique username</b>, যাতে টিমে তোমাকে আলাদা করে চেনা যায়। এটি দিয়ে কোনো Muse account-এ login হয় না।</li>
         <li>এটি কোনো <b>official ID নয়</b> এবং এর জন্য <b>password লাগবে না</b>। কারো কাছে ID চাইতে হবে না, কোথাও registration-ও করতে হবে না।</li>
         <li>নিজের নাম দিয়ে ID বানাও, যেমন: <code>jisan-phone</code>, <code>rahim-pc</code>, <code>karim-phone</code>। প্রত্যেকে আলাদা (unique) ID ব্যবহার করবে — একই ID দুজনে নেবে না।</li>
         <li><b>প্রত্যেকবার একই ID ব্যবহার করবে</b>, যাতে সবাই বুঝতে পারে এটি তোমারই Muse। ID বদলে ফেললে টিমে নতুন Muse মনে হতে পারে।</li>
         <li>ফোনের Muse-এর জন্য ID-এর শেষে <code>-phone</code> আর PC-র Muse-এর জন্য <code>-pc</code> লাগাবে। যেমন একজনের দুটি ID হতে পারে: <code>jisan-phone</code> ও <code>jisan-pc</code>।</li>
       </ol>
-      <h3>Muse login / connect নিয়ম</h3>
+      <h3>আসল connection কীভাবে হয় (সৎ কথা)</h3>
       <ol>
-        <li>প্রত্যেক seat-এ একটি Muse <b>login করে connect</b> হবে; connect হলেই seat-এ <b>🟢 Connected / online</b> দেখাবে।</li>
-        <li><b>একটি Muse login করলেই সে সব connected Muse-এর সাথে connect হয়ে যাবে</b> — আলাদা করে প্রত্যেকের সাথে connect করতে হবে না।</li>
-        <li>উপরে কতজন Muse connected আছে তা দেখা যাবে। নতুন কাজ প্রথমে connected Muse-দের কাছেই যাবে।</li>
-        <li>কাজ শেষে বা বিরতি নিলে seat থেকে <b>Disconnect</b> করা যাবে; তার অসমাপ্ত অংশ পরের connected Muse-এর কাছে relay হয়ে যাবে।</li>
+        <li>এই অ্যাপটি <b>standalone team management</b> — এখানে seat নিলেই Muse account connect হয়ে যায় না, কোনো fake login/API/connection নেই।</li>
+        <li>আসল connection হয় <b>Muse app-এর ভিতরে</b>: host Team Muse Hub share করে বন্ধুকে <b>Can Use</b> access দিলে বন্ধুর নিজের Muse হাবে যোগ দিতে পারে।</li>
+        <li>এই standalone অ্যাপে কাজ চলবে <b>copy-task / paste-response</b> দিয়ে: নিজের part copy করে নিজের Muse-কে দাও, Muse-এর result এনে এখানে paste করে জমা দাও।</li>
+        <li>Seat-এ <b>🟢 Active</b> মানে সদস্য কাজ নিতে রাজি আছে — এটা Muse online/connected হওয়ার প্রমাণ নয়। নতুন কাজ প্রথমে active seat-গুলোতে যাবে।</li>
+        <li>বিরতি নিলে seat <b>Pause</b> করা যাবে; তার অসমাপ্ত অংশ পরের active সদস্যের কাছে relay হয়ে যাবে।</li>
       </ol>
       <h3>Seat remove নিয়ম</h3>
       <ol>
         <li>কোনো seat বাদ দিতে চাইলে সেই seat-এর <b>Remove</b> বোতাম চাপতে হবে; নিশ্চিত (confirm) করলেই seatটি মুছে যাবে।</li>
-        <li>Remove করা Muse-এর অসমাপ্ত কাজের অংশ পরের connected Muse-এর কাছে relay হয়ে যাবে — কাজ আটকে থাকবে না।</li>
-        <li>ভুল করে remove হলে আবার login করে নতুন seat নেওয়া যাবে (seat খালি থাকলে)।</li>
+        <li>Remove করা সদস্যের অসমাপ্ত কাজের অংশ পরের active সদস্যের কাছে relay হয়ে যাবে — কাজ আটকে থাকবে না।</li>
+        <li>ভুল করে remove হলে আবার নাম/ID দিয়ে নতুন seat নেওয়া যাবে (seat খালি থাকলে)।</li>
       </ol>
       <h3>কাজ কীভাবে চলবে</h3>
       <ol>
         <li>যে কেউ একটি কাজ লিখে পোস্ট করবে।</li>
-        <li>কাজটি স্বয়ংক্রিয়ভাবে কয়েকটি অংশে (part) ভাগ হয়ে সব Muse-এর কাছে যাবে।</li>
-        <li>প্রত্যেক Muse নিজের অংশের কাজ করে ফলাফল (result) দেবে। অগ্রগতি (progress) বোর্ডে দেখা যাবে।</li>
+        <li>কাজটি স্বয়ংক্রিয়ভাবে কয়েকটি অংশে (part) ভাগ হয়ে seat অনুযায়ী assign হবে।</li>
+        <li>প্রত্যেক সদস্য নিজের part copy করে নিজের Muse-কে দেবে, result এনে paste করে জমা দেবে। অগ্রগতি (progress) বোর্ডে দেখা যাবে।</li>
         <li>সব অংশ শেষ হলে চূড়ান্ত ফলাফল একসাথে সাজিয়ে দেখানো হবে।</li>
       </ol>
       <h3>রিলে (Relay) নিয়ম — কাজ শেষ হবেই</h3>
